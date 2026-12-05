@@ -58,6 +58,13 @@ const BENCHMARKS: &[BenchmarkEntry] = &[
     },
     BenchmarkEntry {
         domain: "state",
+        name: "auth_sharing",
+        description:
+            "AuthGraph build with repeated auth tuples; shared vs independent bitmap difference",
+        run_fn: state::auth_sharing::run,
+    },
+    BenchmarkEntry {
+        domain: "state",
         name: "resolve",
         description: "State resolution v1, v2, v2.1 benchmark matrix",
         run_fn: state::resolve::run,
@@ -107,6 +114,12 @@ const BENCHMARKS: &[BenchmarkEntry] = &[
     },
     BenchmarkEntry {
         domain: "db",
+        name: "state_layout",
+        description: "HAMT vs page CoW B+tree vs bounded delta overlay on Synapse-shaped state",
+        run_fn: db::state_layout::run,
+    },
+    BenchmarkEntry {
+        domain: "db",
         name: "hamt_delta",
         description: "HAMT delta resolution: in-memory vs cold reads by cached layer depth",
         run_fn: db::hamt_delta::run,
@@ -116,6 +129,13 @@ const BENCHMARKS: &[BenchmarkEntry] = &[
         name: "persistence",
         description: "HAMT path-copying persistence vs full snapshot serialization",
         run_fn: db::persistence::run,
+    },
+    BenchmarkEntry {
+        domain: "db",
+        name: "hamt_type_scan",
+        description:
+            "Cold type-scoped scans: flat vs per-type lane, with PersistentOrdMap baseline",
+        run_fn: db::hamt_type_scan::run,
     },
     BenchmarkEntry {
         domain: "db",
@@ -136,6 +156,12 @@ const BENCHMARKS: &[BenchmarkEntry] = &[
         run_fn: db::hamt_audit_bitmap::run,
     },
     // --- math (Algebraic Structures & Set Reconciliation) ---
+    BenchmarkEntry {
+        domain: "math",
+        name: "gf256",
+        description: "GF(2^256) arithmetic, syndrome construction, and decoding",
+        run_fn: rezzy_bench_gf256::gf256::run,
+    },
     BenchmarkEntry {
         domain: "math",
         name: "lthash",
